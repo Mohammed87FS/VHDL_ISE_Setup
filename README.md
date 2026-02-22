@@ -2,7 +2,7 @@
 
 This guide will help you set up Xilinx ISE for VHDL programming on Windows using WSL2 (Windows Subsystem for Linux).
 
-## 📋 Prerequisites
+##  Prerequisites
 
 - Windows 10/11 (you have this ✓)
 - WSL2 installed (you have this ✓)
