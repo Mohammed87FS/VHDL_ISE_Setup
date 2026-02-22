@@ -7,27 +7,27 @@ Alle VHDL-Quelldateien liegen zentral im Ordner `src/`:
 ```
 1_1_Kombinatorische_Logik/
 ├── src/
-│   ├── my_components.vhd         ← Package mit allen Komponentendeklarationen
-│   ├── nicht_und.vhd             ← 1.1.1 NAND-Gatter
-│   ├── nicht_und_tb.vhd
-│   ├── decoder_1_aus_4.vhd       ← 1.1.2 1-aus-4 Decoder
-│   ├── decoder_1_aus_4_tb.vhd
-│   ├── encoder_dezimal_zu_binaer.vhd
-│   ├── encoder_dezimal_zu_binaer_tb.vhd
-│   ├── encoder_binaer_zu_dezimal.vhd
-│   ├── encoder_binaer_zu_dezimal_tb.vhd
-│   ├── encoder_gray_to_binary.vhd
-│   ├── encoder_gray_to_binary_tb.vhd
-│   ├── encoder_binary_to_gray.vhd
-│   ├── encoder_binary_to_gray_tb.vhd
-│   ├── multiplexer_1_aus_8.vhd
-│   ├── multiplexer_1_aus_8_tb.vhd
-│   ├── demultiplexer_1_zu_4.vhd
-│   ├── demultiplexer_1_zu_4_tb.vhd
-│   ├── addierer.vhd
-│   ├── addierer_tb.vhd
-│   ├── ALU.vhd
-│   └── ALU_tb.vhd
+│   ├── 00_my_components.vhd      ← Package mit allen Komponentendeklarationen
+│   ├── 01_nicht_und.vhd          ← 1.1.1 NAND-Gatter
+│   ├── 01_nicht_und_tb.vhd
+│   ├── 02_decoder_1_aus_4.vhd    ← 1.1.2 1-aus-4 Decoder
+│   ├── 02_decoder_1_aus_4_tb.vhd
+│   ├── 03_encoder_dezimal_zu_binaer.vhd
+│   ├── 03_encoder_dezimal_zu_binaer_tb.vhd
+│   ├── 04_encoder_binaer_zu_dezimal.vhd
+│   ├── 04_encoder_binaer_zu_dezimal_tb.vhd
+│   ├── 05_encoder_gray_to_binary.vhd
+│   ├── 05_encoder_gray_to_binary_tb.vhd
+│   ├── 06_encoder_binary_to_gray.vhd
+│   ├── 06_encoder_binary_to_gray_tb.vhd
+│   ├── 07_multiplexer_1_aus_8.vhd
+│   ├── 07_multiplexer_1_aus_8_tb.vhd
+│   ├── 08_demultiplexer_1_zu_4.vhd
+│   ├── 08_demultiplexer_1_zu_4_tb.vhd
+│   ├── 09_addierer.vhd
+│   ├── 09_addierer_tb.vhd
+│   ├── 10_ALU.vhd
+│   └── 10_ALU_tb.vhd
 ├── Kombinatorik.xise
 └── README.md
 ```
