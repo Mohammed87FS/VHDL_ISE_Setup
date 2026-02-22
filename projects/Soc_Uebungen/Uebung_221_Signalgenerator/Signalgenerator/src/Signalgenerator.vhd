@@ -1,0 +1,179 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use work.FHWN_package.ALL;
+Library UNISIM;
+use UNISIM.vcomponents.all;
+
+Library UNIMACRO;
+use UNIMACRO.vcomponents.all;
+
+entity Signalgenerator is
+    port ( 
+        clk      : in  STD_LOGIC; -- one bit input (8MHz) clock signal (input from the clock generator)
+        res      : in  STD_LOGIC; -- one bit reset signal (input from the reset generator)
+        Data_out : out STD_LOGIC_vector(7 downto 0); -- 8 bit output data signal (output to the data out port)
+        DAC_CS   : out STD_LOGIC; -- one bit output data chip select signal (output to the DAC chip select port)
+        DAC_CLK  : out STD_LOGIC; -- one bit output data clock signal (output to the DAC clock port)
+        DAC_SDI  : out STD_LOGIC; -- one bit output data serial data input signal (output to the DAC serial data input port)
+    );      
+end Signalgenerator;
+
+architecture Structure of Signalgenerator is
+    constant divider : integer := 80;
+    
+    signal TC_prescaler : std_logic; --  terminal count signal of the prescaler which is used to enable the next stage
+    signal Address_B : std_logic_vector(9 downto 0); -- address that is read from the BRAM
+    signal Address_B_11bit : std_logic_vector(10 downto 0); --the address that is read from the BRAM but extended to 11 bits
+    signal Data_B : std_logic_vector(7 downto 0); -- the data that is read from the BRAM
+    signal Data_DAC : std_logic_vector(11 downto 0); -- 12 bit data signal for the DAC
+
+begin
+
+    IC1 : pre_scaler -- pre scaler is a module that divides the clock signal by a factor of 80
+        generic map (divider => divider)
+        port map (
+            clk => clk, -- clock signal (input from the clock generator)
+            res => res, -- reset signal (input from the reset generator) when to reset ? when the reset signal is high (1) the counter is reset to 0 => how does the signal become high? 
+            CE  => '1', -- count enable signal (input from the count enable generator)
+            TC  => TC_prescaler 
+        );
+    
+    IC2 : counter_N_bit
+        generic map (Data_Width => 10) -- 10 bit counter
+        port map (
+            clk => clk, -- clock signal (input from the clock generator)
+            res => res, -- reset signal (input from the reset generator) when to reset ? when the reset signal is high (1) the counter is reset to 0 => how does the signal become high? 
+            CE  => TC_prescaler, -- count enable signal (input from the count enable generator)
+            Q   => Address_B, -- output of the counter
+            TC  => open -- terminal count signal (output of the counter)
+        );
+    
+    Address_B_11bit <= '0' & Address_B;
+    
+    IC3 : BRAM_TDP_MACRO
+        generic map (
+            BRAM_SIZE => "18Kb",
+            DEVICE => "SPARTAN6",
+            DOA_REG => 0,
+            DOB_REG => 0,
+            INIT_A => X"00",
+            INIT_B => X"00",
+            INIT_FILE => "NONE",
+            READ_WIDTH_A => 8,
+            READ_WIDTH_B => 8,
+            SIM_COLLISION_CHECK => "ALL",
+            SRVAL_A => X"00",
+            SRVAL_B => X"00",
+            WRITE_MODE_A => "WRITE_FIRST",
+            WRITE_MODE_B => "READ_FIRST",
+            WRITE_WIDTH_A => 8,
+            WRITE_WIDTH_B => 8,
+            INIT_00 => X"979696959493929291908F8F8E8D8C8B8B8A898888878685848483828181807F",
+            INIT_01 => X"AFAEAEADACABABAAA9A8A8A7A6A6A5A4A3A3A2A1A09F9F9E9D9C9C9B9A999998",
+            INIT_02 => X"C5C5C4C3C3C2C1C1C0BFBFBEBDBCBCBBBABAB9B8B8B7B6B6B5B4B3B3B2B1B1B0",
+            INIT_03 => X"D9D8D7D7D6D6D5D5D4D3D3D2D2D1D0D0CFCFCECDCDCCCCCBCACAC9C8C8C7C6C6",
+            INIT_04 => X"E9E8E8E7E7E6E6E5E5E4E4E4E3E3E2E2E1E1E0E0DFDFDEDDDDDCDCDBDBDADAD9",
+            INIT_05 => X"F4F4F4F4F3F3F3F2F2F2F1F1F1F0F0EFEFEFEEEEEEEDEDECECECEBEBEAEAE9E9",
+            INIT_06 => X"FCFCFCFBFBFBFBFBFAFAFAFAFAF9F9F9F9F9F8F8F8F8F7F7F7F7F6F6F6F5F5F5",
+            INIT_07 => X"FEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFDFDFDFDFDFDFDFDFCFCFCFC",
+            INIT_08 => X"FCFCFCFDFDFDFDFDFDFDFDFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFEFF",
+            INIT_09 => X"F5F5F6F6F6F7F7F7F7F8F8F8F8F9F9F9F9F9FAFAFAFAFAFBFBFBFBFBFCFCFCFC",
+            INIT_0A => X"E9EAEAEBEBECECECEDEDEEEEEEEFEFEFF0F0F1F1F1F2F2F2F3F3F3F4F4F4F4F5",
+            INIT_0B => X"DADADBDBDCDCDDDDDEDFDFE0E0E1E1E2E2E3E3E4E4E4E5E5E6E6E7E7E8E8E9E9",
+            INIT_0C => X"C6C7C8C8C9CACACBCCCCCDCDCECFCFD0D0D1D2D2D3D3D4D5D5D6D6D7D7D8D9D9",
+            INIT_0D => X"B1B1B2B3B3B4B5B6B6B7B8B8B9BABABBBCBCBDBEBFBFC0C1C1C2C3C3C4C5C5C6",
+            INIT_0E => X"99999A9B9C9C9D9E9F9FA0A1A2A3A3A4A5A6A6A7A8A8A9AAABABACADAEAEAFB0",
+            INIT_0F => X"808181828384848586878888898A8B8B8C8D8E8F8F9091929293949596969798",
+            INIT_10 => X"676868696A6B6C6C6D6E6F6F7071727373747576767778797A7A7B7C7D7D7E7F",
+            INIT_11 => X"4F50505152535354555656575858595A5B5B5C5D5E5F5F606162626364656566",
+            INIT_12 => X"39393A3B3B3C3D3D3E3F3F40414242434444454646474848494A4B4B4C4D4D4E",
+            INIT_13 => X"25262727282829292A2B2B2C2C2D2E2E2F2F3031313232333434353636373838",
+            INIT_14 => X"1516161717181819191A1A1A1B1B1C1C1D1D1E1E1F1F20212122222323242425",
+            INIT_15 => X"0A0A0A0A0B0B0B0C0C0C0D0D0D0E0E0F0F0F1010101111121212131314141515",
+            INIT_16 => X"0202020303030303030304040404050505050606060607070707080808090909",
+            INIT_17 => X"0000000000000000000000000000000101010101010101010101010101010101",
+            INIT_18 => X"0202020101010101010000000000000000000000000000000000000000000000",
+            INIT_19 => X"0909090808080707070706060606050505050404040403030303030303020202",
+            INIT_1A => X"151414131312121211111010100F0F0F0E0E0D0D0D0C0C0C0B0B0B0A0A0A0A09",
+            INIT_1B => X"2424232322222121201F1F1E1E1D1D1C1C1B1B1A1A1A19191818171716161515",
+            INIT_1C => X"383736363534343332323131302F2F2E2E2D2C2C2B2B2A292928282727262525",
+            INIT_1D => X"4D4D4C4B4B4A49484847464645444443424241403F3F3E3D3D3C3B3B3A393938",
+            INIT_1E => X"65656463626261605F5F5E5D5C5B5B5A59585857565655545353525150504F4E",
+            INIT_1F => X"7E7D7D7C7B7A7A7978777676757473737271706F6F6E6D6C6C6B6A6968686766",
+            INIT_20 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_21 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_22 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_23 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_24 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_25 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_26 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_27 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_28 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_29 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_2A => X"0000000000000000000000000000000000000000000000000000",
+            INIT_2B => X"0000000000000000000000000000000000000000000000000000",
+            INIT_2C => X"0000000000000000000000000000000000000000000000000000",
+            INIT_2D => X"0000000000000000000000000000000000000000000000000000",
+            INIT_2E => X"0000000000000000000000000000000000000000000000000000",
+            INIT_2F => X"0000000000000000000000000000000000000000000000000000",
+            INIT_30 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_31 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_32 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_33 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_34 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_35 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_36 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_37 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_38 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_39 => X"0000000000000000000000000000000000000000000000000000",
+            INIT_3A => X"0000000000000000000000000000000000000000000000000000",
+            INIT_3B => X"0000000000000000000000000000000000000000000000000000",
+            INIT_3C => X"0000000000000000000000000000000000000000000000000000",
+            INIT_3D => X"0000000000000000000000000000000000000000000000000000",
+            INIT_3E => X"0000000000000000000000000000000000000000000000000000",
+            INIT_3F => X"0000000000000000000000000000000000000000000000000000",
+            INITP_00 => X"0000000000000000000000000000000000000000000000000000",
+            INITP_01 => X"0000000000000000000000000000000000000000000000000000",
+            INITP_02 => X"0000000000000000000000000000000000000000000000000000",
+            INITP_03 => X"0000000000000000000000000000000000000000000000000000",
+            INITP_04 => X"0000000000000000000000000000000000000000000000000000",
+            INITP_05 => X"0000000000000000000000000000000000000000000000000000",
+            INITP_06 => X"0000000000000000000000000000000000000000000000000000",
+            INITP_07 => X"0000000000000000000000000000000000000000000000000000"
+        )
+        port map (
+            DOA => open,
+            DOB => Data_B,
+            ADDRA => "00000000000",
+            ADDRB => Address_B_11bit,
+            CLKA => clk,
+            CLKB => clk,
+            DIA => "00000000",
+            DIB => "00000000",
+            ENA => '0',
+            ENB => TC_prescaler,
+            REGCEA => '0',
+            REGCEB => '0',
+            RSTA => res,
+            RSTB => res,
+            WEA => "0",
+            WEB => "0"
+        );
+    
+    Data_DAC <= Data_B & "0000"; -- the data that is read from the BRAM is extended to 12 bits by adding 4 zeros to the right
+    
+    Data_out <= Data_B;
+    
+    IC4 : MCP4821
+        port map (
+            clk        => clk,
+            res        => res,
+            Data       => Data_DAC,
+            Start_Conv => TC_prescaler,
+            DAC_ready  => open,
+            DAC_CS     => DAC_CS,
+            DAC_SCK    => DAC_CLK,
+            DAC_SDI    => DAC_SDI
+        );
+
+end Structure;

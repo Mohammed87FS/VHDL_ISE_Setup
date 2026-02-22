@@ -1,0 +1,91 @@
+----------------------------------------------------------------------------------
+-- Company:         FH Wiener Neustadt
+-- Engineer:        HFK
+--
+-- Create Date:     2020
+-- Design Name:
+-- Module Name:     Write_to_File
+-- Project Name:
+-- Target Devices:
+-- Tool versions:
+-- Description:
+--
+-- Dependencies:
+--
+-- Revision:
+-- Revision 0.01 - File Created
+-- Revision 1.00 - Write_to_File tested
+-- Revision 1.10 - int-uint
+-- Additional Comments:
+--
+----------------------------------------------------------------------------------
+library IEEE;
+use IEEE.STD_LOGIC_1164.all;
+use IEEE.STD_LOGIC_ARITH.all;
+--use IEEE.STD_LOGIC_UNSIGNED.all;
+use IEEE.STD_LOGIC_SIGNED.all;
+--use IEEE.STD_LOGIC_TEXTIO.all;
+
+--library STD;
+use STD.TEXTIO.all;
+
+-- Uncomment the following library declaration if using
+-- arithmetic functions with Signed or Unsigned values
+--use IEEE.NUMERIC_STD.ALL;
+
+-- Uncomment the following library declaration if instantiating
+-- any Xilinx primitives in this code.
+--library UNISIM;
+--use UNISIM.VComponents.all;
+
+entity Write_to_File is
+  generic (
+    FileName  : string  := "src/output_file.dat";
+    Data_Width : natural := 16;
+    Format    : string  := "int"    -- int, uint implemented
+  );
+  port (
+    clk       : in std_logic;
+    FileOpen  : in std_logic;
+    WR        : in std_logic;
+    Data      : in std_logic_vector(Data_Width-1 downto 0)
+  );
+end Write_to_File;
+
+architecture Behavioral of Write_to_File is
+  file OutFile : TEXT;
+
+begin
+
+  write_to_file : process(FileOpen,clk)
+    variable current_line : line;
+
+  begin
+
+    if rising_edge(FileOpen) then
+      file_open(OutFile, FileName, WRITE_MODE);
+    end if;
+
+    if falling_edge(FileOpen) then
+      file_close(OutFile);
+    end if;
+
+    if rising_edge(clk) then
+      if WR = '1' and FileOpen = '1' then
+
+        if Format = "uint" then
+          write(current_line,conv_integer('0' & Data));
+          writeline(OutFile,current_line);
+        else    -- "int"
+          write(current_line,conv_integer(Data));
+          writeline(OutFile,current_line);
+        end if;
+
+      end if;
+    end if;
+
+  end process;
+
+end Behavioral;
+
+

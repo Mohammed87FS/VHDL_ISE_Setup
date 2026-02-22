@@ -1,0 +1,49 @@
+# Clock Definition (8 MHz)
+NET "clk" LOC = "P126" | IOSTANDARD = LVCMOS33;
+NET "clk" TNM_NET = "clk";
+TIMESPEC "TS_clk" = PERIOD "clk" 125 ns HIGH 50%;
+
+# Start Button - Pin anpassen!
+NET "Start" LOC = "P..." | IOSTANDARD = LVCMOS33;
+
+# Stop Button - Pin anpassen!
+NET "Stop" LOC = "P..." | IOSTANDARD = LVCMOS33;
+
+# 7-Segment Display 1 (Hundertstel) - Pins anpassen!
+NET "LED1<0>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED1<1>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED1<2>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED1<3>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED1<4>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED1<5>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED1<6>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+
+# 7-Segment Display 2 (Zehntel) - Pins anpassen!
+NET "LED2<0>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED2<1>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED2<2>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED2<3>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED2<4>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED2<5>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED2<6>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+
+# 7-Segment Display 3 (Sekunden) - Pins anpassen!
+NET "LED3<0>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED3<1>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED3<2>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED3<3>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED3<4>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED3<5>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED3<6>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+
+# 7-Segment Display 4 (Zehner Sekunden) - Pins anpassen!
+NET "LED4<0>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED4<1>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED4<2>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED4<3>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED4<4>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED4<5>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED4<6>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+
+# Hinweis: Pin-Nummern müssen an dein Board angepasst werden!
+# Schaue im Board-Manual nach den korrekten Pin-Nummern

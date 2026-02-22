@@ -1,0 +1,99 @@
+# ===========================================
+# Xilinx ISE - Build & Synthesis Outputs
+# ===========================================
+*.ngc
+*.ngd
+*.ncd
+*.bit
+*.mcs
+*.bgn
+*.bld
+*.drc
+*.lso
+*.map
+*.mrp
+*.ncd
+*.ngd
+*.ngr
+*.pad
+*.par
+*.pcf
+*.ptwx
+*.stx
+*.syr
+*.twr
+*.twx
+*.unroutes
+*.xpi
+*.xrpt
+*.xst
+*.xwbt
+
+# ISE project backup/lock
+*.gise
+*.gise_prev
+
+# ISE build/config directories
+**/_xmsgs/
+**/iseconfig/
+**/xlnx_auto_0_xdb/
+*.cmd_log
+*.prj
+webtalk_pn.xml
+
+# ===========================================
+# Simulation (ISim / ModelSim)
+# ===========================================
+*.wdb
+*.wlft
+*.log
+work/
+xsim/
+*.pb
+isim/
+modelsim/
+*.vcd
+*.wlf
+
+# ===========================================
+# Reports & Logs
+# ===========================================
+*.html
+*.csv
+*.lst
+*.rpt
+*.xrpt
+*.pad.csv
+*.pad.txt
+
+# ===========================================
+# ISE Installer & Extracted Files
+# ===========================================
+*.tar
+*.tar.gz
+ise_installer/
+ise_extracted/
+
+# Large binaries (installers)
+VirtualBox*.exe
+
+# ===========================================
+# IDE & OS
+# ===========================================
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ===========================================
+# FHWN Library - ignore duplicates in projects/
+# (Root FHWN_VHDL_Library/ is used globally)
+# ===========================================
+projects/**/FHWN_VHDL_Library/
+
+# ===========================================
+# Keep: .xise (project), .vhd, .ucf, .md
+# ===========================================

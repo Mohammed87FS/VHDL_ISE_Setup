@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="/home/ise/D/HFK/Projekte/VHDL/Module/210429 ADC_DAC/3_ADC_MCP3201_12Bit - FH_Libs - no Lab Test/MCP3201_tb_isim_beh.wdb" id="1" type="auto">
+         <top_modules>
+            <top_module name="mcp3201_tb" />
+            <top_module name="std_logic_1164" />
+            <top_module name="std_logic_arith" />
+            <top_module name="std_logic_unsigned" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <WVObjectSize size="9" />
+   <wvobject fp_name="/mcp3201_tb/clk_period" type="other" db_ref_id="1">
+      <obj_property name="ElementShortName">clk_period</obj_property>
+      <obj_property name="ObjectShortName">clk_period</obj_property>
+   </wvobject>
+   <wvobject fp_name="/mcp3201_tb/clk" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/mcp3201_tb/res" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">res</obj_property>
+      <obj_property name="ObjectShortName">res</obj_property>
+   </wvobject>
+   <wvobject fp_name="/mcp3201_tb/start_conv" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">start_conv</obj_property>
+      <obj_property name="ObjectShortName">start_conv</obj_property>
+   </wvobject>
+   <wvobject fp_name="/mcp3201_tb/adc_cs" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">adc_cs</obj_property>
+      <obj_property name="ObjectShortName">adc_cs</obj_property>
+   </wvobject>
+   <wvobject fp_name="/mcp3201_tb/adc_sck" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">adc_sck</obj_property>
+      <obj_property name="ObjectShortName">adc_sck</obj_property>
+   </wvobject>
+   <wvobject fp_name="/mcp3201_tb/adc_sdo" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">adc_sdo</obj_property>
+      <obj_property name="ObjectShortName">adc_sdo</obj_property>
+   </wvobject>
+   <wvobject fp_name="/mcp3201_tb/data" type="array" db_ref_id="1">
+      <obj_property name="ElementShortName">data[11:0]</obj_property>
+      <obj_property name="ObjectShortName">data[11:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/mcp3201_tb/adc_dv" type="logic" db_ref_id="1">
+      <obj_property name="ElementShortName">adc_dv</obj_property>
+      <obj_property name="ObjectShortName">adc_dv</obj_property>
+   </wvobject>
+</wave_config>

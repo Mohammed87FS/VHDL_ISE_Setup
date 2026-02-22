@@ -1,0 +1,25 @@
+# Clock Definition (8 MHz)
+NET "clk" LOC = "P126" | IOSTANDARD = LVCMOS33;
+NET "clk" TNM_NET = "clk";
+TIMESPEC "TS_clk" = PERIOD "clk" 125 ns HIGH 50%;
+
+# Reset - Pin anpassen!
+NET "res" LOC = "P..." | IOSTANDARD = LVCMOS33;
+
+# 8-bit Parallel Output for Measurement - Pins anpassen!
+NET "Data_out<0>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "Data_out<1>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "Data_out<2>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "Data_out<3>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "Data_out<4>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "Data_out<5>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "Data_out<6>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "Data_out<7>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+
+# DAC SPI Interface - Pins anpassen!
+NET "DAC_CS" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "DAC_CLK" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "DAC_SDI" LOC = "P..." | IOSTANDARD = LVCMOS33;
+
+# Hinweis: Pin-Nummern müssen an dein Board angepasst werden!
+# Schaue im Board-Manual nach den korrekten Pin-Nummern

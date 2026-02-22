@@ -1,0 +1,16 @@
+# Clock (8 MHz) - Pin anpassen!
+NET "clk" LOC = "P126" | IOSTANDARD = LVCMOS33;
+NET "clk" TNM_NET = "clk";
+TIMESPEC "TS_clk" = PERIOD "clk" 125 ns HIGH 50%;
+
+# Count Enable - Pin anpassen!
+NET "CE" LOC = "P..." | IOSTANDARD = LVCMOS33;
+
+# 7-Segment Display - Pins anpassen!
+NET "LED<0>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED<1>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED<2>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED<3>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED<4>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED<5>" LOC = "P..." | IOSTANDARD = LVCMOS33;
+NET "LED<6>" LOC = "P..." | IOSTANDARD = LVCMOS33;
