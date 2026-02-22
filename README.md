@@ -9,7 +9,7 @@ This guide will help you set up Xilinx ISE for VHDL programming on Windows using
 - Administrator privileges
 - ~10GB free disk space for Ubuntu + ISE
 
-## 🚀 Quick Setup Steps
+##  Quick Setup Steps
 
 ### Step 1: Install Ubuntu in WSL2
 
@@ -46,7 +46,7 @@ Your Windows files are accessible in WSL at:
 
 See `install_ise.sh` for detailed installation script.
 
-## 📁 Workspace Structure
+##  Workspace Structure
 
 ```
 VHDL_ISE_Setup/
@@ -58,7 +58,7 @@ VHDL_ISE_Setup/
 └── README.md          # This file
 ```
 
-## 🔄 Alternative: Use Vivado (Recommended for New Projects)
+##  Alternative: Use Vivado (Recommended for New Projects)
 
 **Vivado** is Xilinx's modern tool and works natively on Windows:
 - No VM/WSL needed
@@ -68,7 +68,7 @@ VHDL_ISE_Setup/
 
 **Download:** https://www.xilinx.com/support/download.html
 
-## 💡 Working with WSL
+##  Working with WSL
 
 ### Access WSL from Windows
 ```powershell
@@ -86,14 +86,14 @@ source /opt/Xilinx/14.7/ISE_DS/settings64.sh
 ise
 ```
 
-## 📝 Next Steps
+##  Next Steps
 
 1. Run `setup_wsl_ubuntu.ps1` to install Ubuntu
 2. Download ISE installer
 3. Run `install_ise.sh` in WSL to install ISE
 4. Start creating VHDL projects in `projects/` folder
 
-## ❓ FAQ
+##  FAQ
 
 **Q: Do I need a virtual machine?**  
 A: No! WSL2 is better - it's integrated into Windows, faster, and easier to use.
