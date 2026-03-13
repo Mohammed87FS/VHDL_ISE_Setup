@@ -1,38 +1,47 @@
 ----------------------------------------------------------------------------------
 -- 1.2.3 Ein-Phasen PWM
 -- DiS 1 Übungen - Single-Phase PWM Generator
+-- 12-bit up-counter, synchronous reset, Load latches Data at period boundary
 ----------------------------------------------------------------------------------
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.STD_LOGIC_UNSIGNED.ALL;
 
-entity ein_phasen_pwm is
-generic (
-    N : integer := 8  -- Auflösung (2^N Schritte)
-);
+entity PWM is
 port (
-    clk        : in  std_logic;
-    res        : in  std_logic;
-    duty_cycle : in  std_logic_vector(N-1 downto 0);
-    pwm_out    : out std_logic
+    clk   : in  std_logic;
+    res   : in  std_logic;
+    Data  : in  std_logic_vector(11 downto 0);
+    Load  : in  std_logic;
+    Pulse : out std_logic
 );
-end ein_phasen_pwm;
+end PWM;
 
-architecture Behavioral of ein_phasen_pwm is
-    signal cnt : std_logic_vector(N-1 downto 0) := (others => '0');
+architecture Behavioral of PWM is
+    signal cnt      : std_logic_vector(11 downto 0) := (others => '0');
+    signal threshold : std_logic_vector(11 downto 0) := (others => '0');
 begin
     process(clk)
     begin
         if rising_edge(clk) then
             if res = '1' then
-                cnt <= (others => '0');
-                pwm_out <= '0';
+                cnt       <= (others => '0');
+                threshold <= (others => '0');
+                Pulse     <= '0';
             else
-                if cnt < duty_cycle then
-                    pwm_out <= '1';
-                else
-                    pwm_out <= '0';
+                -- Latch new duty cycle at start of period to keep rising edge phase constant
+                if cnt = x"000" then
+                    if Load = '1' then
+                        threshold <= Data;
+                    end if;
                 end if;
+
+                if cnt < threshold then
+                    Pulse <= '1';
+                else
+                    Pulse <= '0';
+                end if;
+
                 cnt <= cnt + 1;
             end if;
         end if;

@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------------------
--- Testbench: ein_phasen_pwm
+-- Testbench: PWM (Ein-Phasen, 12-bit)
 -- DiS 1 Übungen
 ----------------------------------------------------------------------------------
 library IEEE;
@@ -9,23 +9,26 @@ entity ein_phasen_pwm_tb is
 end ein_phasen_pwm_tb;
 
 architecture Behavioral of ein_phasen_pwm_tb is
-    component ein_phasen_pwm
-    generic (N : integer := 8);
+    component PWM
     port (
-        clk        : in  std_logic;
-        res        : in  std_logic;
-        duty_cycle : in  std_logic_vector(7 downto 0);
-        pwm_out    : out std_logic
+        clk   : in  std_logic;
+        res   : in  std_logic;
+        Data  : in  std_logic_vector(11 downto 0);
+        Load  : in  std_logic;
+        Pulse : out std_logic
     );
     end component;
 
-    signal clk, res, pwm_out : std_logic;
-    signal duty_cycle : std_logic_vector(7 downto 0);
+    signal clk   : std_logic := '0';
+    signal res   : std_logic := '0';
+    signal Load  : std_logic := '0';
+    signal Data  : std_logic_vector(11 downto 0) := (others => '0');
+    signal Pulse : std_logic;
     constant clk_period : time := 10 ns;
 
 begin
-    uut: ein_phasen_pwm generic map (N => 8)
-        port map (clk => clk, res => res, duty_cycle => duty_cycle, pwm_out => pwm_out);
+    uut: PWM
+        port map (clk => clk, res => res, Data => Data, Load => Load, Pulse => Pulse);
 
     clk_proc: process
     begin
@@ -35,10 +38,22 @@ begin
 
     stim_proc: process
     begin
-        res <= '1'; duty_cycle <= "00000000"; wait for 20 ns;
-        res <= '0'; duty_cycle <= "10000000"; wait for 3 us;  -- 50%
-        duty_cycle <= "11000000"; wait for 3 us;  -- 75%
-        duty_cycle <= "00100000"; wait for 3 us;  -- 12.5%
+        -- Reset
+        res <= '1'; wait for 20 ns;
+        res <= '0';
+
+        -- 50% duty cycle: 4096/2 = 2048 = x800
+        Data <= x"800"; Load <= '1'; wait for clk_period;
+        Load <= '0'; wait for 50 us;
+
+        -- 75% duty cycle: 4096*3/4 = 3072 = xC00
+        Data <= x"C00"; Load <= '1'; wait for clk_period;
+        Load <= '0'; wait for 50 us;
+
+        -- 12.5% duty cycle: 4096/8 = 512 = x200
+        Data <= x"200"; Load <= '1'; wait for clk_period;
+        Load <= '0'; wait for 50 us;
+
         wait;
     end process;
 end Behavioral;
