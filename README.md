@@ -1,108 +1,34 @@
-# Xilinx ISE Setup Guide for Windows
+# VHDL Übungen mit Xilinx ISE
 
-This guide will help you set up Xilinx ISE for VHDL programming on Windows using WSL2 (Windows Subsystem for Linux).
+Meine VHDL-Übungen aus Design integrierter Schaltungen (DiS 1) und System on Chip, M.Sc. Mechatronik, FH Wiener Neustadt, 2025/26. Jede Schaltung hat eine Testbench und wurde in ISim simuliert. Dazu die Notizen, wie ISE 14.7 auf Windows 11 läuft.
 
-##  Prerequisites
+## Übungen
 
-- Windows 10/11 (you have this ✓)
-- WSL2 installed (you have this ✓)
-- Administrator privileges
-- ~10GB free disk space for Ubuntu + ISE
+`projects/Design_integrierter_Schaltungen_Uebungen/`
 
-##  Quick Setup Steps
+- `1_1_Kombinatorische_Logik`: NAND, Decoder 1 aus 4, Encoder dezimal <-> binär, Gray <-> binär, Multiplexer 1 aus 8, Demultiplexer 1 zu 4, Addierer, ALU
+- `1_2_Sequentielle_Logik`: Aufwärtszähler, Universalzähler, 1-Phasen- und 3-Phasen-PWM, ladbares Schieberegister, Serial-in-parallel-out Register, Pulsgenerator
+- `SPI_TX`: SPI-Sender
 
-### Step 1: Install Ubuntu in WSL2
+`projects/Soc_Uebungen/`
 
-Run this command in PowerShell (as Administrator):
+- `Uebung_21_Zaehler_Anzeige`: Zähler auf 7-Segment-Anzeige
+- `Uebung_221_Signalgenerator`: Signalgenerator
+- `Uebung_22_Stopuhr`: Stoppuhr, ausgebaut im eigenen Repo [Stopuhr](https://github.com/Mohammed87FS/Stopuhr)
 
-```powershell
-wsl --install -d Ubuntu-22.04
-```
+Die Dateien sind nummeriert in der Reihenfolge der Aufgaben, `00_my_components.vhd` ist das Package mit den Komponenten. Jeder Ordner hat ein eigenes README.
 
-Or use the automated script:
-```powershell
-.\setup_wsl_ubuntu.ps1
-```
+`FHWN_VHDL_Library/` ist die Bibliothek aus der Lehrveranstaltung (Zähler, Flipflops, 7-Segment-Decoder, ADC/DAC-Treiber MCP3201/MCP4821, UART, Datei-I/O), die die Übungen benutzen.
 
-### Step 2: Access Your Windows Files from WSL
+## ISE 14.7 auf Windows 11
 
-Your Windows files are accessible in WSL at:
-```
-/mnt/c/Users/moham/Desktop/quick_coding/VHDL_ISE_Setup
-```
+ISE 14.7 ist von 2013 und läuft nicht mehr direkt auf Windows 11. Was funktioniert hat: die ISE 14.7 VM von Xilinx (Oracle Linux) in VirtualBox.
 
-### Step 3: Install ISE in WSL
+1. VirtualBox installieren (`install_virtualbox.ps1`), ISE 14.7 VM von der Xilinx Seite laden und importieren
+2. In der VM unter Shared Folders den `projects` Ordner eintragen, Auto-mount an
+3. In der VM liegt der Ordner dann unter `/media/sf_projects`, eventuell den User noch in die Gruppe `vboxsf` aufnehmen
+4. ISE starten, Projekt (`.xise`) öffnen, Testbench auswählen, Simulate Behavioral Model
 
-**Important Notes:**
-- Xilinx ISE 14.7 is the last version (released 2013)
-- It's legacy software but still used for older FPGAs
-- Modern alternative: **Vivado** (works natively on Windows)
+Vorher hatte ich es mit WSL2 und einer manuellen Installation probiert (`setup_wsl_ubuntu.ps1`, `scripts/install_ise.sh`), die VM war einfacher.
 
-**ISE Installation Steps:**
-
-1. Download ISE 14.7 from Xilinx website (requires free account)
-2. Transfer installer to WSL
-3. Install in WSL Ubuntu
-
-See `install_ise.sh` for detailed installation script.
-
-##  Workspace Structure
-
-```
-VHDL_ISE_Setup/
-├── projects/          # Your VHDL projects
-│   └── example/       # Example project template
-├── scripts/           # Helper scripts
-│   ├── setup_wsl_ubuntu.ps1
-│   └── install_ise.sh
-└── README.md          # This file
-```
-
-##  Alternative: Use Vivado (Recommended for New Projects)
-
-**Vivado** is Xilinx's modern tool and works natively on Windows:
-- No VM/WSL needed
-- Better performance
-- Active support
-- Works with modern FPGAs
-
-**Download:** https://www.xilinx.com/support/download.html
-
-##  Working with WSL
-
-### Access WSL from Windows
-```powershell
-wsl
-```
-
-### Access Windows Files from WSL
-```bash
-cd /mnt/c/Users/moham/Desktop/quick_coding
-```
-
-### Run ISE from WSL
-```bash
-source /opt/Xilinx/14.7/ISE_DS/settings64.sh
-ise
-```
-
-##  Next Steps
-
-1. Run `setup_wsl_ubuntu.ps1` to install Ubuntu
-2. Download ISE installer
-3. Run `install_ise.sh` in WSL to install ISE
-4. Start creating VHDL projects in `projects/` folder
-
-##  FAQ
-
-**Q: Do I need a virtual machine?**  
-A: No! WSL2 is better - it's integrated into Windows, faster, and easier to use.
-
-**Q: Where should I work?**  
-A: You can work in this folder (`VHDL_ISE_Setup`) or anywhere on your system. Files are accessible from both Windows and WSL.
-
-**Q: Can I use Cursor/VS Code with WSL?**  
-A: Yes! VS Code has excellent WSL support. You can edit files in Windows and compile/run in WSL.
-
-**Q: Should I use ISE or Vivado?**  
-A: Use Vivado if you're starting new projects. Only use ISE if you need to support legacy hardware.
+Für neue Projekte wäre Vivado die bessere Wahl, ISE braucht man nur noch für alte FPGAs wie die Spartan-6 im Labor.
