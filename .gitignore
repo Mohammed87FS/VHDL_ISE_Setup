@@ -97,3 +97,13 @@ projects/**/FHWN_VHDL_Library/
 # ===========================================
 # Keep: .xise (project), .vhd, .ucf, .md
 # ===========================================
+
+# ISim build output
+*.exe
+fuse.xmsgs
+fuseRelaunch.cmd
+isim.cmd
+xilinxsim.ini
+
+# Aufgabenblaetter der LV, nicht von mir
+*.pdf
