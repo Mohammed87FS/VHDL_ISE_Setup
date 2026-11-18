@@ -1,1 +1,0 @@
--intstyle "ise" -incremental -lib "secureip" -o "/home/ise/projects/Design_integrierter_Schaltungen_Uebungen/1_1_Kombinatorische_Logik/decoder_1_aus_4_tb_isim_beh.exe" -prj "/home/ise/projects/Design_integrierter_Schaltungen_Uebungen/1_1_Kombinatorische_Logik/decoder_1_aus_4_tb_beh.prj" "work.decoder_1_aus_4_tb" 

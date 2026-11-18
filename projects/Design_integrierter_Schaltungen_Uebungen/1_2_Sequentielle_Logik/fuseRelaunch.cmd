@@ -1,1 +1,0 @@
--intstyle "ise" -incremental -lib "secureip" -o "/home/ise/projects/Design_integrierter_Schaltungen_Uebungen/1_2_Sequentielle_Logik/ein_phasen_pwm_tb_isim_beh.exe" -prj "/home/ise/projects/Design_integrierter_Schaltungen_Uebungen/1_2_Sequentielle_Logik/ein_phasen_pwm_tb_beh.prj" "work.ein_phasen_pwm_tb" 

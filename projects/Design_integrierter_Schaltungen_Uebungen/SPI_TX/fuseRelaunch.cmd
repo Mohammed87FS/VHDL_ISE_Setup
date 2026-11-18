@@ -1,1 +1,0 @@
--intstyle "ise" -incremental -lib "secureip" -o "/home/ise/projects/Design_integrierter_Schaltungen_Uebungen/SPI_TX/SPI_Tx_tb_isim_beh.exe" -prj "/home/ise/projects/Design_integrierter_Schaltungen_Uebungen/SPI_TX/SPI_Tx_tb_beh.prj" "work.SPI_Tx_tb" 
